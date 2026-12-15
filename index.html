@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The 100K Shilling Homepage — 100,000 KSh Pixel Grid</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (Authentic 2005 Million Dollar Homepage Top Bar)
+       ========================================================================== */
+    :root {
+      --bg-page: #d8d8d8;
+      --bg-topbar: #595959;
+      --bg-topbar-border: #3d3d3d;
+      --bg-goldbar: #e3b42b;
+      --bg-goldbar-top: #f2cf5b;
+      --bg-goldbar-border: #997300;
+      --bg-surface: #ffffff;
+      --border-classic: #999999;
+      --border-light: #cccccc;
+      --text-primary: #111111;
+      --text-secondary: #444444;
+      --text-muted: #666666;
+      --accent-green: #007a33;
+      --accent-red: #cc0000;
+      --accent-blue: #0044aa;
+      --radius-sm: 3px;
+      --shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --font-retro: Verdana, Arial, Helvetica, sans-serif;
+      --font-mono: "Courier New", Courier, ui-monospace, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-retro);
+      line-height: 1.35;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       THIN CLASSIC 2005 TOP BAR + GOLD NAVIGATION STRIP
+       ========================================================================== */
+    header.mdh-header {
+      width: 100%;
+      user-select: none;
+    }
+
+    .mdh-top-bar {
+      background: linear-gradient(180deg, #636363 0%, #525252 100%);
+      border-bottom: 1px solid var(--bg-topbar-border);
+      width: 100%;
+    }
+
+    .mdh-top-inner {
+      max-width: 1016px;
+      margin: 0 auto;
+      padding: 4px 8px;
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mdh-logo {
+      display: inline-flex;
+      align-items: flex-start;
+      font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;
+      font-weight: 900;
+      font-size: clamp(1rem, 2.2vw, 1.32rem);
+      letter-spacing: -0.02em;
+      color: #f7c926;
+      text-shadow:
+        -1px -1px 0 #7a5800,
+         1px -1px 0 #7a5800,
+        -1px  1px 0 #4d3700,
+         1px  1px 0 #4d3700,
+         0px  2px 2px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .mdh-logo sup {
+      font-size: 0.48em;
+      color: #cccccc;
+      text-shadow: none;
+      margin-left: 2px;
+      font-weight: 700;
+    }
+
+    .mdh-tagline {
+      color: #efefef;
+      font-size: 0.72rem;
+      font-weight: 400;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+    }
+
+    .mdh-dot {
+      color: #f7c926;
+      margin: 0 5px;
+      font-size: 0.85em;
+    }
+
+    .mdh-counter-box {
+      position: relative;
+      background: #444444;
+      border: 1.5px solid #c99e1c;
+      border-radius: 7px;
+      padding: 2px 10px;
+      min-width: 148px;
+      text-align: center;
+      font-size: 0.67rem;
+      line-height: 1.25;
+      color: #ffffff;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .mdh-counter-line {
+      white-space: nowrap;
+    }
+
+    .mdh-counter-line strong {
+      color: #39e600;
+      font-family: var(--font-retro);
+      font-weight: 700;
+    }
+
+    .mdh-soldout-ribbon {
+      display: none;
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-4deg);
+      background: #cc0000;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      text-align: center;
+      padding: 1px 0;
+      border-top: 1px solid #ff9999;
+      border-bottom: 1px solid #800000;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    }
+
+    .mdh-counter-box.sold-out .mdh-soldout-ribbon {
+      display: block;
+    }
+
+    .mdh-gold-bar {
+      background: linear-gradient(180deg, var(--bg-goldbar-top) 0%, var(--bg-goldbar) 100%);
+      border-top: 1px solid #fae187;
+      border-bottom: 1px solid var(--bg-goldbar-border);
+      width: 100%;
+    }
+
+    .mdh-gold-inner {
+      max-width: 1016px;
+      margin: 0 auto;
+      padding: 2px 8px;
+      min-height: 23px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mdh-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .mdh-sep {
+      color: #5c4500;
+      font-size: 0.72rem;
+      padding: 0 3px;
+      font-weight: 700;
+    }
+
+    .mdh-link-btn {
+      appearance: none;
+      background: transparent;
+      border: none;
+      color: #111111;
+      font-family: var(--font-retro);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 1px 4px;
+      cursor: pointer;
+    }
+
+    .mdh-link-btn:hover {
+      text-decoration: underline;
+      color: #000000;
+    }
+
+    .mdh-link-btn.danger-link:hover {
+      color: #990000;
+    }
+
+    .mdh-status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #222222;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid #b38600;
+      border-radius: 2px;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       FIXED BOTTOM-RIGHT FLOATING "BUY SPACE" & SELECTION DOCK
+       ========================================================================== */
+    .floating-buy-dock {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 75;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #222222;
+      border: 2px solid #f7c926;
+      border-radius: 6px;
+      padding: 6px 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    .floating-buy-hint {
+      color: #ffffff;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 0 4px;
+      display: none;
+    }
+
+    .floating-buy-dock.selecting .floating-buy-hint {
+      display: inline-block;
+    }
+
+    .btn-floating-buy {
+      appearance: none;
+      border: 1px solid #004d1f;
+      background: linear-gradient(180deg, #009940 0%, #007a33 100%);
+      color: #ffffff;
+      font-family: var(--font-retro);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .btn-floating-buy:hover:not(:disabled) {
+      background: linear-gradient(180deg, #00ad48 0%, #008a3a 100%);
+    }
+
+    .btn-floating-buy:disabled {
+      background: #555555;
+      border-color: #444444;
+      color: #bbbbbb;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-floating-buy.ready-complete {
+      background: linear-gradient(180deg, #f7c926 0%, #e3b42b 100%);
+      border-color: #806000;
+      color: #111111;
+    }
+
+    .btn-floating-buy.ready-complete:hover {
+      background: linear-gradient(180deg, #ffda47 0%, #f0c232 100%);
+    }
+
+    .btn-floating-cancel {
+      appearance: none;
+      border: 1px solid #777777;
+      background: #3b3b3b;
+      color: #eeeeee;
+      font-family: var(--font-retro);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .floating-buy-dock.selecting .btn-floating-cancel {
+      display: inline-flex;
+    }
+
+    .btn-floating-cancel:hover {
+      background: #4d4d4d;
+      color: #ffffff;
+    }
+
+    /* Generic Modal & Form Buttons */
+    button.btn, a.btn {
+      appearance: none;
+      border: 1px solid var(--border-classic);
+      background: #eeeeee;
+      color: #111111;
+      font-family: var(--font-retro);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button.btn:hover:not(:disabled), a.btn:hover {
+      background: #e0e0e0;
+      border-color: #666666;
+    }
+
+    button.btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.btn-primary, a.btn-primary {
+      background: var(--accent-green);
+      border-color: #005222;
+      color: #ffffff;
+    }
+
+    button.btn-primary:hover:not(:disabled), a.btn-primary:hover {
+      background: #006128;
+      color: #ffffff;
+    }
+
+    button.btn-danger {
+      background: #fff0f0;
+      border-color: #cc6666;
+      color: var(--accent-red);
+    }
+
+    button.btn-danger:hover:not(:disabled) {
+      background: #ffe0e0;
+    }
+
+    /* ==========================================================================
+       MAIN STAGE & 1000x1000 PIXEL CANVAS CONTAINER
+       ========================================================================== */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 8px 72px;
+    }
+
+    .canvas-outer-frame {
+      width: 100%;
+      max-width: 1016px;
+      background: #ffffff;
+      border: 2px solid #666666;
+      padding: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+      position: relative;
+    }
+
+    .canvas-outer-frame.selection-mode-active {
+      border-color: #007a33;
+      box-shadow: 0 0 0 3px rgba(0, 122, 51, 0.35);
+    }
+
+    .canvas-aspect-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border: 1px solid #999999;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    canvas#pixelGridCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ==========================================================================
+       FLOATING HOVER MAGNIFIER & TOOLTIP
+       ========================================================================== */
+    #hoverMagnifier {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      background: #ffffff;
+      border: 2px solid #333333;
+      padding: 8px;
+      box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.25);
+      width: 245px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mag-preview-box {
+      width: 100%;
+      height: 112px;
+      background: repeating-conic-gradient(#eeeeee 0% 25%, #ffffff 0% 50%) 50% / 12px 12px;
+      border: 1px solid #999999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    #magCanvas {
+      width: 220px;
+      height: 104px;
+      object-fit: contain;
+    }
+
+    .mag-title {
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #000000;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mag-url {
+      font-size: 0.7rem;
+      color: var(--accent-blue);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mag-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-family: var(--font-mono);
+      color: #333333;
+    }
+
+    .mag-pill {
+      background: #efefef;
+      border: 1px solid #cccccc;
+      padding: 1px 5px;
+    }
+
+    .mag-pill.ksh {
+      background: #e6f7ed;
+      border-color: #88ccaa;
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    /* ==========================================================================
+       MODALS (Purchase Studio & Block Inspector)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.58);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--bg-surface);
+      border: 2px solid #333333;
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-modal);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 9px 14px;
+      background: #595959;
+      color: #f7c926;
+      border-bottom: 1px solid #333333;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 0.8rem;
+    }
+
+    .modal-footer {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      background: #f5f5f5;
+    }
+
+    .selection-summary-bar {
+      background: #eef9f1;
+      border: 1px solid #88cc99;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #222222;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    input[type="text"],
+    input[type="url"] {
+      background: #ffffff;
+      border: 1px solid #888888;
+      padding: 7px 9px;
+      color: #000000;
+      font-family: var(--font-retro);
+      font-size: 0.82rem;
+      width: 100%;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus {
+      outline: 2px solid #88bbff;
+      border-color: var(--accent-blue);
+    }
+
+    .dropzone {
+      border: 2px dashed #888888;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+      background: #fafafa;
+    }
+
+    .dropzone:hover {
+      border-color: var(--accent-green);
+      background: #f0faf4;
+    }
+
+    .compression-diagnostics {
+      background: #f7f7f7;
+      border: 1px solid #bbbbbb;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .diag-preview {
+      width: 96px;
+      height: 96px;
+      background: repeating-conic-gradient(#e5e5e5 0% 25%, #ffffff 0% 50%) 50% / 10px 10px;
+      border: 1px solid #888888;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .diag-preview canvas {
+      width: 92px;
+      height: 92px;
+    }
+
+    .diag-stats {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: #222222;
+    }
+
+    .budget-alert {
+      background: #fff0f0;
+      border: 1px solid #cc4444;
+      color: #990000;
+      padding: 8px 10px;
+      font-size: 0.75rem;
+      display: none;
+    }
+
+    .budget-alert.visible {
+      display: block;
+    }
+
+    /* Toast Notification */
+    #toastContainer {
+      position: fixed;
+      top: 68px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #222222;
+      border: 1px solid #000000;
+      color: #ffffff;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.error {
+      border-color: #990000;
+      background: #bb0000;
+    }
+
+    .toast.success {
+      border-color: #004d1f;
+      background: #007a33;
+    }
+
+    @media (max-width: 820px) {
+      .mdh-tagline {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .compression-diagnostics {
+        grid-template-columns: 1fr;
+      }
+      .diag-preview {
+        width: 100%;
+        height: 110px;
+      }
+      .floating-buy-dock {
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       THIN CLASSIC 2005 TOP BAR + GOLD NAVIGATION STRIP
+       ======================================================================== -->
+  <header class="mdh-header">
+    <div class="mdh-top-bar">
+      <div class="mdh-top-inner">
+        <div class="mdh-logo">
+          The 100K Shilling Homepage<sup>TM</sup>
+        </div>
+
+        <div class="mdh-tagline">
+          100,000 shillings <span class="mdh-dot">&bull;</span> 10 KSh per block <span class="mdh-dot">&bull;</span> Own a piece of internet history!
+        </div>
+
+        <div class="mdh-counter-box" id="mdhCounterBox" title="Live Shillings Raised &amp; Available Blocks">
+          <div class="mdh-counter-line">Sold: <strong id="statKshRaised">0 KSh</strong></div>
+          <div class="mdh-counter-line">Available: <strong id="statBlocksAvail">10,000</strong></div>
+          <div class="mdh-soldout-ribbon">SOLD OUT!</div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mdh-gold-bar" aria-label="Primary Grid Actions">
+      <div class="mdh-gold-inner">
+        <div class="mdh-nav-links">
+          <button id="btnBuyBlocks" class="mdh-link-btn" title="Start selecting empty blocks on the grid">Buy Space</button>
+          <span class="mdh-sep">|</span>
+          <button id="btnToggleSharpen" class="mdh-link-btn" title="Toggle Edge Crispness Boost">HD Crisp: ON</button>
+          <span class="mdh-sep">|</span>
+          <button id="btnToggleGrid" class="mdh-link-btn" title="Toggle 10x10 Pixel Grid Lines">Grid: ON</button>
+          <span class="mdh-sep">|</span>
+          <button id="btnSeedDemo" class="mdh-link-btn" title="Populate sample Kenyan &amp; tech mini-logos">Seed Demo</button>
+          <span class="mdh-sep">|</span>
+          <button id="btnExportJson" class="mdh-link-btn" title="Download JSON backup">Export</button>
+          <span class="mdh-sep">|</span>
+          <button id="btnImportJson" class="mdh-link-btn" title="Restore from JSON backup">Import</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+          <span class="mdh-sep">|</span>
+          <button id="btnClearGrid" class="mdh-link-btn danger-link" title="Clear all saved blocks">Reset</button>
+        </div>
+
+        <div class="mdh-status-pill" id="cursorCoordBadge" title="Cursor block coordinate &amp; 1 MB localStorage usage">
+          (0, 0) &bull; 0.00 / 1,024 KB
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CANVAS STAGE
+       ======================================================================== -->
+  <main>
+    <div class="canvas-outer-frame" id="canvasOuterFrame">
+      <div class="canvas-aspect-wrapper" id="canvasWrapper">
+        <canvas id="pixelGridCanvas"></canvas>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FIXED BOTTOM-RIGHT FLOATING "BUY SPACE" & SELECTION DOCK
+       ======================================================================== -->
+  <div class="floating-buy-dock" id="floatingBuyDock">
+    <span class="floating-buy-hint" id="floatingBuyHint">Drag on grid to select space</span>
+    <button id="btnFloatingBuy" class="btn-floating-buy">Buy Space</button>
+    <button id="btnFloatingCancel" class="btn-floating-cancel" title="Exit selection mode">Cancel</button>
+  </div>
+
+  <!-- ========================================================================
+       FLOATING HOVER MAGNIFIER & TOOLTIP
+       ======================================================================== -->
+  <div id="hoverMagnifier" role="tooltip">
+    <div class="mag-preview-box" id="magPreviewContainer">
+      <canvas id="magCanvas" width="440" height="208"></canvas>
+    </div>
+    <div class="mag-title" id="magTitle">Empty Block</div>
+    <div class="mag-url" id="magUrl">Click &amp; drag to claim</div>
+    <div class="mag-meta">
+      <span class="mag-pill" id="magCoords">(0, 0) &middot; 1&times;1</span>
+      <span class="mag-pill ksh" id="magPrice">10 KSh</span>
+      <span class="mag-pill" id="magBytes" style="display:none;">0 B</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 1: CLAIM BLOCKS & HIGH-DEFINITION LOGO UPLOAD
+       ======================================================================== -->
+  <div class="modal-backdrop" id="purchaseModal" role="dialog" aria-modal="true" aria-labelledby="purchaseModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="purchaseModalTitle">Claim Pixel Block Region</h2>
+        <button id="btnClosePurchase" class="btn" aria-label="Close modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="selection-summary-bar">
+          <span id="selRegionInfo">Region: (0,0) &middot; 2&times;2 (4 blocks)</span>
+          <strong style="color: var(--accent-green);" id="selPriceInfo">Total: 40 KSh</strong>
+        </div>
+
+        <div class="form-group">
+          <label for="inputBrandTitle">Brand / Project Name *</label>
+          <input type="text" id="inputBrandTitle" maxlength="48" placeholder="e.g., Savanna Pay Kenya" />
+        </div>
+
+        <div class="form-group">
+          <label for="inputBrandUrl">Destination URL *</label>
+          <input type="url" id="inputBrandUrl" placeholder="https://example.co.ke" />
+        </div>
+
+        <div class="form-group">
+          <label>Upload Logo Image (PNG, JPG, WebP, SVG) *</label>
+          <div class="dropzone" id="imageDropzone">
+            <div style="font-weight: 700; margin-bottom: 3px;">Click to choose an image or drag &amp; drop here</div>
+            <div style="font-size: 0.72rem; color: var(--text-muted);">Always locked at full 4&times; Retina HD quality + Gzip compression</div>
+            <input type="file" id="logoFileInput" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <div class="compression-diagnostics">
+          <div class="diag-preview">
+            <canvas id="diagPreviewCanvas" width="184" height="184"></canvas>
+          </div>
+          <div class="diag-stats">
+            <div>HD Resolution: <strong id="diagDims">—</strong></div>
+            <div>Quality Mode: <strong id="diagQualityMode" style="color: var(--accent-green);">Full Retina HD (4&times;)</strong></div>
+            <div>Stored Size: <strong id="diagWinner">—</strong></div>
+            <div>Projected Budget: <strong id="diagProjectedBudget">—</strong></div>
+          </div>
+        </div>
+
+        <div class="budget-alert" id="budgetAlertBox">
+          <strong>1 MB Storage Ceiling Reached!</strong> Total grid storage cannot exceed 1,048,576 bytes. Delete an older block or select a smaller region.
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btnCancelPurchase" class="btn">Cancel</button>
+        <button id="btnConfirmPurchase" class="btn btn-primary" disabled>
+          Publish &amp; Lock Block
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: SOLD BLOCK INSPECTOR (Visit URL or Reclaim Space)
+       ======================================================================== -->
+  <div class="modal-backdrop" id="inspectModal" role="dialog" aria-modal="true" aria-labelledby="inspectModalTitle">
+    <div class="modal-panel" style="max-width: 440px;">
+      <div class="modal-header">
+        <h2 id="inspectModalTitle">Claimed Block Details</h2>
+        <button id="btnCloseInspect" class="btn" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="display:flex; gap:12px; align-items:center;">
+          <div class="diag-preview" style="width:84px; height:84px; flex-shrink:0;">
+            <canvas id="inspectPreviewCanvas" width="168" height="168" style="width:80px;height:80px;"></canvas>
+          </div>
+          <div style="min-width:0; flex:1;">
+            <div id="inspectTitle" style="font-weight:700; font-size:0.95rem; margin-bottom:4px;">—</div>
+            <div id="inspectUrl" style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-blue); word-break:break-all;">—</div>
+          </div>
+        </div>
+        <div class="selection-summary-bar" style="flex-direction:column; align-items:flex-start; gap:3px;">
+          <div id="inspectCoords">Coordinates: —</div>
+          <div id="inspectValue">Contribution: —</div>
+          <div id="inspectStorage">Storage Footprint: —</div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button id="btnDeleteBlock" class="btn btn-danger">Delete Block</button>
+        <div style="display:flex; gap:8px;">
+          <button id="btnCloseInspect2" class="btn">Close</button>
+          <a id="btnVisitLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="text-decoration:none;">
+            Visit Website &nearr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer"></div>
+
+  <!-- ========================================================================
+       CORE APPLICATION LOGIC
+       ======================================================================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. CONSTANTS & STATE
+         ---------------------------------------------------------------------- */
+      const GRID_DIM = 100;               // 100x100 blocks = 10,000 total blocks
+      const TOTAL_BLOCKS = GRID_DIM * GRID_DIM;
+      const BLOCK_PX = 10;                // 10px per block on 1000x1000 logical grid
+      const LOGICAL_SIZE = 1000;          // 1000x1000 coordinate space
+      const PRICE_PER_BLOCK_KSH = 10;     // 10 KSh per 10x10 block (10,000 * 10 = 100,000 KSh)
+      const MAX_BYTES = 1_048_576;        // Strict 1 MB (1,048,576 bytes) localStorage budget
+      const STORAGE_KEY = 'hundred_k_shilling_homepage_v1';
+
+      const state = {
+        blocks: [],
+        occupancy: new Int32Array(TOTAL_BLOCKS).fill(-1),
+        decodedCache: new Map(),          // id -> { rawCanvas, sharpenedCanvas, byteSize }
+        sharpenEnabled: true,
+        showGrid: true,
+        currentBytes: 0,
+        lastHoveredCoord: { gx: 0, gy: 0 },
+        isSelectionMode: false,
+        isDragging: false,
+        dragStart: null,
+        dragCurrent: null,
+        selectedRegion: null,
+        activeSelection: null,
+        pendingSourceImage: null,
+        pendingCandidate: null,
+        inspectedBlockIndex: -1
+      };
+
+      /* ----------------------------------------------------------------------
+         2. DOM REFERENCES
+         ---------------------------------------------------------------------- */
+      const canvas = document.getElementById('pixelGridCanvas');
+      const ctx = canvas.getContext('2d', { alpha: false });
+      const canvasWrapper = document.getElementById('canvasWrapper');
+      const canvasOuterFrame = document.getElementById('canvasOuterFrame');
+
+      const mdhCounterBox = document.getElementById('mdhCounterBox');
+      const statKshRaised = document.getElementById('statKshRaised');
+      const statBlocksAvail = document.getElementById('statBlocksAvail');
+      const cursorCoordBadge = document.getElementById('cursorCoordBadge');
+
+      const floatingBuyDock = document.getElementById('floatingBuyDock');
+      const floatingBuyHint = document.getElementById('floatingBuyHint');
+      const btnFloatingBuy = document.getElementById('btnFloatingBuy');
+      const btnFloatingCancel = document.getElementById('btnFloatingCancel');
+
+      const hoverMagnifier = document.getElementById('hoverMagnifier');
+      const magPreviewContainer = document.getElementById('magPreviewContainer');
+      const magCanvas = document.getElementById('magCanvas');
+      const magCtx = magCanvas.getContext('2d');
+      const magTitle = document.getElementById('magTitle');
+      const magUrl = document.getElementById('magUrl');
+      const magCoords = document.getElementById('magCoords');
+      const magPrice = document.getElementById('magPrice');
+      const magBytes = document.getElementById('magBytes');
+
+      const purchaseModal = document.getElementById('purchaseModal');
+      const selRegionInfo = document.getElementById('selRegionInfo');
+      const selPriceInfo = document.getElementById('selPriceInfo');
+      const inputBrandTitle = document.getElementById('inputBrandTitle');
+      const inputBrandUrl = document.getElementById('inputBrandUrl');
+      const imageDropzone = document.getElementById('imageDropzone');
+      const logoFileInput = document.getElementById('logoFileInput');
+      const diagPreviewCanvas = document.getElementById('diagPreviewCanvas');
+      const diagCtx = diagPreviewCanvas.getContext('2d');
+      const diagDims = document.getElementById('diagDims');
+      const diagQualityMode = document.getElementById('diagQualityMode');
+      const diagWinner = document.getElementById('diagWinner');
+      const diagProjectedBudget = document.getElementById('diagProjectedBudget');
+      const budgetAlertBox = document.getElementById('budgetAlertBox');
+      const btnConfirmPurchase = document.getElementById('btnConfirmPurchase');
+
+      const inspectModal = document.getElementById('inspectModal');
+      const inspectPreviewCanvas = document.getElementById('inspectPreviewCanvas');
+      const inspectCtx = inspectPreviewCanvas.getContext('2d');
+      const inspectTitle = document.getElementById('inspectTitle');
+      const inspectUrl = document.getElementById('inspectUrl');
+      const inspectCoords = document.getElementById('inspectCoords');
+      const inspectValue = document.getElementById('inspectValue');
+      const inspectStorage = document.getElementById('inspectStorage');
+      const btnVisitLink = document.getElementById('btnVisitLink');
+
+      /* ----------------------------------------------------------------------
+         3. UTILITY FUNCTIONS
+         ---------------------------------------------------------------------- */
+      const textEncoder = new TextEncoder();
+
+      function getExactUtf8Bytes(str) {
+        return new Blob([str]).size;
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        return `${(bytes / 1024).toFixed(2)} KB`;
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 3200);
+      }
+
+      function uint8ArrayToBase64(bytes) {
+        let binary = '';
+        const chunkSize = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          const slice = bytes.subarray(i, i + chunkSize);
+          binary += String.fromCharCode.apply(null, slice);
+        }
+        return btoa(binary);
+      }
+
+      function base64ToUint8Array(base64) {
+        const binary = atob(base64);
+        const len = binary.length;
+        const bytes = new Uint8Array(len);
+        for (let i = 0; i < len; i++) {
+          bytes[i] = binary.charCodeAt(i);
+        }
+        return bytes;
+      }
+
+      /* ----------------------------------------------------------------------
+         4. SELECTION MODE & FLOATING "BUY SPACE" DOCK CONTROLLER
+         ---------------------------------------------------------------------- */
+      function enterSelectionMode() {
+        state.isSelectionMode = true;
+        state.selectedRegion = null;
+        canvasOuterFrame.classList.add('selection-mode-active');
+        syncFloatingBuyDock();
+        renderMainCanvas();
+        showToast('Selection mode ON: drag across empty blocks on the grid.', 'info');
+      }
+
+      function exitSelectionMode() {
+        state.isSelectionMode = false;
+        state.isDragging = false;
+        state.dragStart = null;
+        state.dragCurrent = null;
+        state.selectedRegion = null;
+        canvasOuterFrame.classList.remove('selection-mode-active');
+        syncFloatingBuyDock();
+        renderMainCanvas();
+      }
+
+      function syncFloatingBuyDock() {
+        if (!state.isSelectionMode) {
+          floatingBuyDock.classList.remove('selecting');
+          btnFloatingBuy.textContent = 'Buy Space';
+          btnFloatingBuy.classList.remove('ready-complete');
+          btnFloatingBuy.disabled = false;
+          return;
+        }
+
+        floatingBuyDock.classList.add('selecting');
+
+        if (state.selectedRegion && state.selectedRegion.valid) {
+          const count = state.selectedRegion.w * state.selectedRegion.h;
+          const totalKsh = count * PRICE_PER_BLOCK_KSH;
+          floatingBuyHint.textContent = `${state.selectedRegion.w}×${state.selectedRegion.h} selected`;
+          btnFloatingBuy.textContent = `Complete Buy (${totalKsh.toLocaleString()} KSh)`;
+          btnFloatingBuy.classList.add('ready-complete');
+          btnFloatingBuy.disabled = false;
+        } else {
+          floatingBuyHint.textContent = 'Now selecting: drag on grid';
+          btnFloatingBuy.textContent = 'Select Blocks First';
+          btnFloatingBuy.classList.remove('ready-complete');
+          btnFloatingBuy.disabled = true;
+        }
+      }
+
+      btnFloatingBuy.addEventListener('click', () => {
+        if (!state.isSelectionMode) {
+          enterSelectionMode();
+          return;
+        }
+        if (state.selectedRegion && state.selectedRegion.valid) {
+          openPurchaseModal(state.selectedRegion);
+        }
+      });
+
+      btnFloatingCancel.addEventListener('click', () => {
+        exitSelectionMode();
+      });
+
+      /* ----------------------------------------------------------------------
+         5. HIGH-RATIO GZIP + WEBP PIPELINE
+         ---------------------------------------------------------------------- */
+      async function compressPayload(strippedBase64) {
+        const rawBytes = getExactUtf8Bytes(strippedBase64);
+
+        if (typeof CompressionStream === 'undefined') {
+          return { img: strippedBase64, gz: 0, rawLen: rawBytes, gzLen: null, storedLen: rawBytes };
+        }
+
+        try {
+          const inputStream = new Blob([textEncoder.encode(strippedBase64)]).stream();
+          const compressedStream = inputStream.pipeThrough(new CompressionStream('gzip'));
+          const compressedBuffer = await new Response(compressedStream).arrayBuffer();
+          const gzBase64 = uint8ArrayToBase64(new Uint8Array(compressedBuffer));
+          const gzBytes = getExactUtf8Bytes(gzBase64);
+
+          if (gzBytes < rawBytes) {
+            return { img: gzBase64, gz: 1, rawLen: rawBytes, gzLen: gzBytes, storedLen: gzBytes };
+          } else {
+            return { img: strippedBase64, gz: 0, rawLen: rawBytes, gzLen: gzBytes, storedLen: rawBytes };
+          }
+        } catch (err) {
+          console.warn('CompressionStream fallback triggered:', err);
+          return { img: strippedBase64, gz: 0, rawLen: rawBytes, gzLen: null, storedLen: rawBytes };
+        }
+      }
+
+      async function decompressPayload(imgPayload, gzFlag) {
+        let strippedBase64 = imgPayload;
+        if (gzFlag === 1) {
+          if (typeof DecompressionStream === 'undefined') {
+            throw new Error('Browser lacks DecompressionStream support for gzipped block.');
+          }
+          const compressedBytes = base64ToUint8Array(imgPayload);
+          const ds = new DecompressionStream('gzip');
+          const decompressedStream = new Blob([compressedBytes]).stream().pipeThrough(ds);
+          strippedBase64 = await new Response(decompressedStream).text();
+        }
+        return `data:image/webp;base64,${strippedBase64}`;
+      }
+
+      /* ----------------------------------------------------------------------
+         6. HIGH-DEFINITION RESAMPLING & EDGE CRISPNESS ENGINE
+         ---------------------------------------------------------------------- */
+      function resampleHighQuality(sourceImgOrCanvas, targetW, targetH) {
+        let curW = sourceImgOrCanvas.naturalWidth || sourceImgOrCanvas.width;
+        let curH = sourceImgOrCanvas.naturalHeight || sourceImgOrCanvas.height;
+
+        let current = document.createElement('canvas');
+        current.width = curW;
+        current.height = curH;
+        const initCtx = current.getContext('2d');
+        initCtx.imageSmoothingEnabled = true;
+        initCtx.imageSmoothingQuality = 'high';
+        initCtx.drawImage(sourceImgOrCanvas, 0, 0, curW, curH);
+
+        // Progressive step-down prevents aliasing & blur on large source images
+        while (curW * 0.5 > targetW && curH * 0.5 > targetH) {
+          const nextW = Math.max(targetW, Math.round(curW * 0.5));
+          const nextH = Math.max(targetH, Math.round(curH * 0.5));
+          const step = document.createElement('canvas');
+          step.width = nextW;
+          step.height = nextH;
+          const sCtx = step.getContext('2d');
+          sCtx.imageSmoothingEnabled = true;
+          sCtx.imageSmoothingQuality = 'high';
+          sCtx.drawImage(current, 0, 0, nextW, nextH);
+          current = step;
+          curW = nextW;
+          curH = nextH;
+        }
+
+        if (curW === targetW && curH === targetH) return current;
+
+        const finalCanvas = document.createElement('canvas');
+        finalCanvas.width = targetW;
+        finalCanvas.height = targetH;
+        const fCtx = finalCanvas.getContext('2d');
+        fCtx.imageSmoothingEnabled = true;
+        fCtx.imageSmoothingQuality = 'high';
+        fCtx.drawImage(current, 0, 0, targetW, targetH);
+        return finalCanvas;
+      }
+
+      function createSharpenedCanvas(sourceCanvas, strength = 0.55) {
+        const w = sourceCanvas.width;
+        const h = sourceCanvas.height;
+        const outCanvas = document.createElement('canvas');
+        outCanvas.width = w;
+        outCanvas.height = h;
+        const outCtx = outCanvas.getContext('2d');
+        outCtx.drawImage(sourceCanvas, 0, 0);
+
+        if (w < 3 || h < 3) return outCanvas;
+
+        const srcData = outCtx.getImageData(0, 0, w, h);
+        const dstData = outCtx.createImageData(w, h);
+        const s = srcData.data;
+        const d = dstData.data;
+
+        for (let x = 0; x < w; x++) {
+          const topIdx = x * 4;
+          const botIdx = ((h - 1) * w + x) * 4;
+          for (let c = 0; c < 4; c++) {
+            d[topIdx + c] = s[topIdx + c];
+            d[botIdx + c] = s[botIdx + c];
+          }
+        }
+        for (let y = 0; y < h; y++) {
+          const leftIdx = (y * w) * 4;
+          const rightIdx = (y * w + (w - 1)) * 4;
+          for (let c = 0; c < 4; c++) {
+            d[leftIdx + c] = s[leftIdx + c];
+            d[rightIdx + c] = s[rightIdx + c];
+          }
+        }
+
+        const rowStride = w * 4;
+        for (let y = 1; y < h - 1; y++) {
+          let idx = (y * w + 1) * 4;
+          for (let x = 1; x < w - 1; x++) {
+            const up = idx - rowStride;
+            const down = idx + rowStride;
+            const left = idx - 4;
+            const right = idx + 4;
+
+            const localDiff =
+              Math.abs(s[idx] - s[up]) +
+              Math.abs(s[idx] - s[down]) +
+              Math.abs(s[idx] - s[left]) +
+              Math.abs(s[idx] - s[right]);
+            const adaptiveGain = localDiff > 20 ? strength : strength * 0.2;
+
+            for (let c = 0; c < 3; c++) {
+              const laplacian = 4 * s[idx + c] - s[up + c] - s[down + c] - s[left + c] - s[right + c];
+              const sharpened = s[idx + c] + laplacian * adaptiveGain;
+              d[idx + c] = sharpened < 0 ? 0 : sharpened > 255 ? 255 : sharpened;
+            }
+            d[idx + 3] = s[idx + 3];
+            idx += 4;
+          }
+        }
+
+        outCtx.putImageData(dstData, 0, 0);
+        return outCanvas;
+      }
+
+      function buildDisplayCanvasesFromSource(sourceImgOrCanvas, block) {
+        const displayW = Math.max(96, block.w * BLOCK_PX * 4);
+        const displayH = Math.max(96, block.h * BLOCK_PX * 4);
+        const rawCanvas = resampleHighQuality(sourceImgOrCanvas, displayW, displayH);
+        const sharpenedCanvas = createSharpenedCanvas(rawCanvas, 0.55);
+        return {
+          rawCanvas,
+          sharpenedCanvas,
+          byteSize: getExactUtf8Bytes(JSON.stringify(block))
+        };
+      }
+
+      async function decodeAndCacheBlock(block, optionalOriginalImage = null) {
+        if (optionalOriginalImage) {
+          const entry = buildDisplayCanvasesFromSource(optionalOriginalImage, block);
+          state.decodedCache.set(block.id, entry);
+          return entry;
+        }
+
+        if (state.decodedCache.has(block.id)) {
+          return state.decodedCache.get(block.id);
+        }
+
+        const dataUrl = await decompressPayload(block.img, block.gz);
+        const img = await new Promise((resolve, reject) => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => reject(new Error(`Corrupt WebP image in block ${block.id}`));
+          image.src = dataUrl;
+        });
+
+        const entry = buildDisplayCanvasesFromSource(img, block);
+        state.decodedCache.set(block.id, entry);
+        return entry;
+      }
+
+      /* ----------------------------------------------------------------------
+         7. STORAGE PERSISTENCE & STRICT 1 MB BUDGET ENFORCEMENT
+         ---------------------------------------------------------------------- */
+      function rebuildOccupancyMap() {
+        state.occupancy.fill(-1);
+        state.blocks.forEach((b, idx) => {
+          for (let dy = 0; dy < b.h; dy++) {
+            for (let dx = 0; dx < b.w; dx++) {
+              const gx = b.x + dx;
+              const gy = b.y + dy;
+              if (gx >= 0 && gx < GRID_DIM && gy >= 0 && gy < GRID_DIM) {
+                state.occupancy[gy * GRID_DIM + gx] = idx;
+              }
+            }
+          }
+        });
+      }
+
+      function saveBlocksToStorage(blocksArray = state.blocks) {
+        const serialized = JSON.stringify(blocksArray);
+        const exactBytes = getExactUtf8Bytes(serialized);
+
+        if (exactBytes > MAX_BYTES) {
+          throw new Error(`Budget exceeded: ${exactBytes.toLocaleString()} bytes > 1,048,576 byte ceiling.`);
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY, serialized);
+          state.blocks = blocksArray;
+          state.currentBytes = exactBytes;
+          rebuildOccupancyMap();
+          updateTelemetryUI();
+          return true;
+        } catch (err) {
+          throw new Error(`localStorage write failed: ${err.message}`);
+        }
+      }
+
+      async function loadBlocksFromStorage() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            state.blocks = [];
+            state.currentBytes = 2;
+            rebuildOccupancyMap();
+            updateTelemetryUI();
+            renderMainCanvas();
+            return;
+          }
+
+          state.currentBytes = getExactUtf8Bytes(raw);
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) throw new Error('Invalid storage schema');
+
+          state.blocks = parsed;
+          rebuildOccupancyMap();
+
+          await Promise.all(
+            state.blocks.map(b => decodeAndCacheBlock(b).catch(err => console.error(err)))
+          );
+
+          updateTelemetryUI();
+          renderMainCanvas();
+        } catch (err) {
+          console.error('Failed to load grid state:', err);
+          showToast('Recovered from corrupted storage entry.', 'error');
+          state.blocks = [];
+          state.currentBytes = 2;
+          rebuildOccupancyMap();
+          updateTelemetryUI();
+          renderMainCanvas();
+        }
+      }
+
+      function updateTelemetryUI() {
+        const blocksSold = state.blocks.reduce((sum, b) => sum + b.w * b.h, 0);
+        const blocksAvail = Math.max(0, TOTAL_BLOCKS - blocksSold);
+        const kshRaised = blocksSold * PRICE_PER_BLOCK_KSH;
+
+        statKshRaised.textContent = `${kshRaised.toLocaleString()} KSh`;
+        statBlocksAvail.textContent = blocksAvail.toLocaleString();
+
+        if (blocksAvail === 0) {
+          mdhCounterBox.classList.add('sold-out');
+        } else {
+          mdhCounterBox.classList.remove('sold-out');
+        }
+
+        const usedKB = (state.currentBytes / 1024).toFixed(2);
+        cursorCoordBadge.textContent = `(${state.lastHoveredCoord.gx}, ${state.lastHoveredCoord.gy}) \u2022 ${usedKB} / 1,024 KB`;
+      }
+
+      /* ----------------------------------------------------------------------
+         8. HIGH-DPI CANVAS RENDERING & SELECTION OVERLAY
+         ---------------------------------------------------------------------- */
+      function resizeCanvasForHighDPI() {
+        const rect = canvasWrapper.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 4);
+        const targetSize = Math.max(1200, Math.round(rect.width * dpr));
+
+        if (canvas.width !== targetSize || canvas.height !== targetSize) {
+          canvas.width = targetSize;
+          canvas.height = targetSize;
+        }
+        renderMainCanvas();
+      }
+
+      function drawSelectionOverlay(rect, valid) {
+        const rx = rect.x * BLOCK_PX;
+        const ry = rect.y * BLOCK_PX;
+        const rw = rect.w * BLOCK_PX;
+        const rh = rect.h * BLOCK_PX;
+
+        ctx.fillStyle = valid ? 'rgba(16, 185, 129, 0.34)' : 'rgba(239, 68, 68, 0.36)';
+        ctx.fillRect(rx, ry, rw, rh);
+
+        ctx.strokeStyle = valid ? '#059669' : '#dc2626';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(rx + 1, ry + 1, rw - 2, rh - 2);
+
+        const badgeText = valid
+          ? `${rect.w}×${rect.h} (${(rect.w * rect.h * PRICE_PER_BLOCK_KSH).toLocaleString()} KSh)`
+          : `Overlap!`;
+        ctx.font = 'bold 12px sans-serif';
+        const textW = ctx.measureText(badgeText).width + 14;
+        const bx = Math.min(LOGICAL_SIZE - textW - 4, Math.max(4, rx));
+        const by = ry >= 24 ? ry - 22 : ry + rh + 4;
+
+        ctx.fillStyle = valid ? '#064e3b' : '#7f1d1d';
+        ctx.beginPath();
+        ctx.roundRect(bx, by, textW, 19, 4);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(badgeText, bx + 7, by + 13.5);
+      }
+
+      function renderMainCanvas() {
+        const scale = canvas.width / LOGICAL_SIZE;
+        ctx.save();
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, LOGICAL_SIZE, LOGICAL_SIZE);
+
+        if (state.showGrid) {
+          ctx.strokeStyle = '#e5e7eb';
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          for (let i = 1; i < GRID_DIM; i++) {
+            const pos = i * BLOCK_PX;
+            ctx.moveTo(pos, 0);
+            ctx.lineTo(pos, LOGICAL_SIZE);
+            ctx.moveTo(0, pos);
+            ctx.lineTo(LOGICAL_SIZE, pos);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 0.85;
+          ctx.beginPath();
+          for (let i = 10; i < GRID_DIM; i += 10) {
+            const pos = i * BLOCK_PX;
+            ctx.moveTo(pos, 0);
+            ctx.lineTo(pos, LOGICAL_SIZE);
+            ctx.moveTo(0, pos);
+            ctx.lineTo(LOGICAL_SIZE, pos);
+          }
+          ctx.stroke();
+        }
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        for (const block of state.blocks) {
+          const cached = state.decodedCache.get(block.id);
+          const px = block.x * BLOCK_PX;
+          const py = block.y * BLOCK_PX;
+          const pw = block.w * BLOCK_PX;
+          const ph = block.h * BLOCK_PX;
+
+          if (cached) {
+            const imgCanvas = state.sharpenEnabled ? cached.sharpenedCanvas : cached.rawCanvas;
+            ctx.drawImage(imgCanvas, px, py, pw, ph);
+          } else {
+            ctx.fillStyle = '#10b981';
+            ctx.fillRect(px, py, pw, ph);
+          }
+
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.22)';
+          ctx.lineWidth = 0.5;
+          ctx.strokeRect(px + 0.25, py + 0.25, pw - 0.5, ph - 0.5);
+        }
+
+        if (state.isDragging && state.dragStart && state.dragCurrent) {
+          const rect = normalizeGridRect(state.dragStart, state.dragCurrent);
+          const valid = isRegionAvailable(rect.x, rect.y, rect.w, rect.h);
+          drawSelectionOverlay(rect, valid);
+        } else if (state.selectedRegion) {
+          drawSelectionOverlay(state.selectedRegion, state.selectedRegion.valid);
+        }
+
+        ctx.restore();
+      }
+
+      /* ----------------------------------------------------------------------
+         9. GRID SELECTION & INTERACTION HANDLERS
+         ---------------------------------------------------------------------- */
+      function normalizeGridRect(p1, p2) {
+        const minX = Math.max(0, Math.min(p1.gx, p2.gx));
+        const maxX = Math.min(GRID_DIM - 1, Math.max(p1.gx, p2.gx));
+        const minY = Math.max(0, Math.min(p1.gy, p2.gy));
+        const maxY = Math.min(GRID_DIM - 1, Math.max(p1.gy, p2.gy));
+        return {
+          x: minX,
+          y: minY,
+          w: maxX - minX + 1,
+          h: maxY - minY + 1
+        };
+      }
+
+      function isRegionAvailable(x, y, w, h) {
+        for (let dy = 0; dy < h; dy++) {
+          for (let dx = 0; dx < w; dx++) {
+            const idx = (y + dy) * GRID_DIM + (x + dx);
+            if (state.occupancy[idx] !== -1) return false;
+          }
+        }
+        return true;
+      }
+
+      function clientEventToGridCoord(e) {
+        const rect = canvasWrapper.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        const relX = Math.max(0, Math.min(0.9999, (clientX - rect.left) / rect.width));
+        const relY = Math.max(0, Math.min(0.9999, (clientY - rect.top) / rect.height));
+        return {
+          gx: Math.floor(relX * GRID_DIM),
+          gy: Math.floor(relY * GRID_DIM),
+          clientX,
+          clientY
+        };
+      }
+
+      function updateHoverMagnifier(gx, gy, clientX, clientY) {
+        state.lastHoveredCoord = { gx, gy };
+        const usedKB = (state.currentBytes / 1024).toFixed(2);
+        cursorCoordBadge.textContent = `(${gx}, ${gy}) \u2022 ${usedKB} / 1,024 KB`;
+
+        if (state.isDragging || purchaseModal.classList.contains('open') || inspectModal.classList.contains('open')) {
+          hoverMagnifier.style.display = 'none';
+          return;
+        }
+
+        const blockIdx = state.occupancy[gy * GRID_DIM + gx];
+        hoverMagnifier.style.display = 'flex';
+
+        const pad = 16;
+        const cardW = 245;
+        const cardH = blockIdx !== -1 ? 222 : 95;
+        let left = clientX + pad;
+        let top = clientY + pad;
+        if (left + cardW > window.innerWidth - 10) left = clientX - cardW - pad;
+        if (top + cardH > window.innerHeight - 10) top = clientY - cardH - pad;
+        hoverMagnifier.style.left = `${Math.max(8, left)}px`;
+        hoverMagnifier.style.top = `${Math.max(8, top)}px`;
+
+        if (blockIdx !== -1) {
+          const block = state.blocks[blockIdx];
+          const cached = state.decodedCache.get(block.id);
+          magPreviewContainer.style.display = 'flex';
+          magTitle.textContent = block.title;
+          magUrl.textContent = block.url;
+          magCoords.textContent = `(${block.x},${block.y}) · ${block.w}×${block.h}`;
+          magPrice.textContent = `${(block.w * block.h * PRICE_PER_BLOCK_KSH).toLocaleString()} KSh`;
+          magBytes.style.display = 'inline-block';
+          magBytes.textContent = cached ? formatBytes(cached.byteSize) : '—';
+
+          magCtx.clearRect(0, 0, magCanvas.width, magCanvas.height);
+          if (cached) {
+            const src = state.sharpenEnabled ? cached.sharpenedCanvas : cached.rawCanvas;
+            const aspect = src.width / src.height;
+            let drawW = magCanvas.width - 24;
+            let drawH = drawW / aspect;
+            if (drawH > magCanvas.height - 16) {
+              drawH = magCanvas.height - 16;
+              drawW = drawH * aspect;
+            }
+            const dx = (magCanvas.width - drawW) / 2;
+            const dy = (magCanvas.height - drawH) / 2;
+            magCtx.imageSmoothingEnabled = true;
+            magCtx.imageSmoothingQuality = 'high';
+            magCtx.drawImage(src, dx, dy, drawW, drawH);
+          }
+          canvasWrapper.style.cursor = 'pointer';
+        } else {
+          magPreviewContainer.style.display = 'none';
+          magTitle.textContent = `Available Block (${gx}, ${gy})`;
+          magUrl.textContent = state.isSelectionMode ? 'Drag to highlight your region' : 'Click "Buy Space" or drag to select';
+          magCoords.textContent = `1×1 = ${PRICE_PER_BLOCK_KSH} KSh`;
+          magPrice.textContent = `Empty`;
+          magBytes.style.display = 'none';
+          canvasWrapper.style.cursor = 'crosshair';
+        }
+      }
+
+      function handlePointerDown(e) {
+        if (e.button !== undefined && e.button !== 0) return;
+        const { gx, gy } = clientEventToGridCoord(e);
+        const existingIdx = state.occupancy[gy * GRID_DIM + gx];
+
+        if (existingIdx !== -1 && !state.isSelectionMode) {
+          openInspectModal(existingIdx);
+          return;
+        }
+
+        if (!state.isSelectionMode) {
+          state.isSelectionMode = true;
+          canvasOuterFrame.classList.add('selection-mode-active');
+        }
+
+        state.isDragging = true;
+        state.dragStart = { gx, gy };
+        state.dragCurrent = { gx, gy };
+        state.selectedRegion = null;
+        hoverMagnifier.style.display = 'none';
+        syncFloatingBuyDock();
+        renderMainCanvas();
+      }
+
+      function handlePointerMove(e) {
+        const { gx, gy, clientX, clientY } = clientEventToGridCoord(e);
+        if (state.isDragging) {
+          state.dragCurrent = { gx, gy };
+          renderMainCanvas();
+        } else {
+          updateHoverMagnifier(gx, gy, clientX, clientY);
+        }
+      }
+
+      function handlePointerUp() {
+        if (!state.isDragging) return;
+        state.isDragging = false;
+        const rect = normalizeGridRect(state.dragStart, state.dragCurrent);
+        const valid = isRegionAvailable(rect.x, rect.y, rect.w, rect.h);
+
+        if (!valid) {
+          state.selectedRegion = null;
+          syncFloatingBuyDock();
+          renderMainCanvas();
+          showToast('Selection overlaps claimed blocks. Drag across empty space only.', 'error');
+          return;
+        }
+
+        state.selectedRegion = { ...rect, valid: true };
+        syncFloatingBuyDock();
+        renderMainCanvas();
+      }
+
+      canvasWrapper.addEventListener('mousedown', handlePointerDown);
+      window.addEventListener('mousemove', handlePointerMove);
+      window.addEventListener('mouseup', handlePointerUp);
+      canvasWrapper.addEventListener('mouseleave', () => {
+        hoverMagnifier.style.display = 'none';
+      });
+
+      canvasWrapper.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        handlePointerDown(e);
+      }, { passive: false });
+      canvasWrapper.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        handlePointerMove(e);
+      }, { passive: false });
+      canvasWrapper.addEventListener('touchend', handlePointerUp);
+
+      /* ----------------------------------------------------------------------
+         10. PURCHASE MODAL — AUTOMATIC FULL RETINA HD ENCODING
+         ---------------------------------------------------------------------- */
+      function openPurchaseModal(rect) {
+        state.activeSelection = rect;
+        state.pendingSourceImage = null;
+        state.pendingCandidate = null;
+
+        const count = rect.w * rect.h;
+        selRegionInfo.textContent = `Region: (${rect.x}, ${rect.y}) · ${rect.w}×${rect.h} (${count} block${count > 1 ? 's' : ''})`;
+        selPriceInfo.textContent = `Total: ${(count * PRICE_PER_BLOCK_KSH).toLocaleString()} KSh`;
+
+        inputBrandTitle.value = '';
+        inputBrandUrl.value = '';
+        logoFileInput.value = '';
+
+        diagCtx.clearRect(0, 0, diagPreviewCanvas.width, diagPreviewCanvas.height);
+        diagDims.textContent = '—';
+        diagQualityMode.textContent = 'Full Retina HD (4×)';
+        diagWinner.textContent = '—';
+        diagProjectedBudget.textContent = `${formatBytes(state.currentBytes)} / 1,024.00 KB`;
+        budgetAlertBox.classList.remove('visible');
+        btnConfirmPurchase.disabled = true;
+
+        purchaseModal.classList.add('open');
+      }
+
+      function closePurchaseModal() {
+        purchaseModal.classList.remove('open');
+        state.activeSelection = null;
+        state.pendingSourceImage = null;
+        state.pendingCandidate = null;
+      }
+
+      async function encodeHighQualityCandidate() {
+        if (!state.pendingSourceImage || !state.activeSelection) return;
+
+        // Progressive high-quality presets (starts at full 4x Retina HD 0.90 WebP, steps down only if 1 MB budget is tight)
+        const presets = [
+          { scale: 4.0, quality: 0.90, label: 'Ultra Retina HD (4×)' },
+          { scale: 3.0, quality: 0.85, label: 'High Retina HD (3×)' },
+          { scale: 2.0, quality: 0.80, label: 'Crisp HD (2×)' },
+          { scale: 1.5, quality: 0.72, label: 'Compact HD (1.5×)' }
+        ];
+
+        let chosen = null;
+
+        for (const preset of presets) {
+          const thumbW = Math.max(40, Math.round(state.activeSelection.w * BLOCK_PX * preset.scale));
+          const thumbH = Math.max(40, Math.round(state.activeSelection.h * BLOCK_PX * preset.scale));
+
+          const hdCanvas = resampleHighQuality(state.pendingSourceImage, thumbW, thumbH);
+          const fullDataUrl = hdCanvas.toDataURL('image/webp', preset.quality);
+          const prefix = 'data:image/webp;base64,';
+          if (!fullDataUrl.startsWith(prefix)) {
+            showToast('Your browser does not support WebP encoding.', 'error');
+            return;
+          }
+          const strippedBase64 = fullDataUrl.slice(prefix.length);
+          const result = await compressPayload(strippedBase64);
+
+          const mockEntry = {
+            id: `b_${Date.now().toString(36)}`,
+            x: state.activeSelection.x,
+            y: state.activeSelection.y,
+            w: state.activeSelection.w,
+            h: state.activeSelection.h,
+            title: (inputBrandTitle.value.trim() || 'Untitled').slice(0, 48),
+            url: (inputBrandUrl.value.trim() || 'https://example.com').slice(0, 140),
+            img: result.img,
+            gz: result.gz
+          };
+
+          const projectedTotalBytes = getExactUtf8Bytes(JSON.stringify([...state.blocks, mockEntry]));
+          const fitsBudget = projectedTotalBytes <= MAX_BYTES;
+
+          chosen = {
+            ...result,
+            thumbW,
+            thumbH,
+            label: preset.label,
+            fullDataUrl,
+            mockEntry,
+            projectedTotalBytes,
+            fitsBudget
+          };
+
+          if (fitsBudget) break;
+        }
+
+        state.pendingCandidate = chosen;
+
+        diagDims.textContent = `${chosen.thumbW} × ${chosen.thumbH} px`;
+        diagQualityMode.textContent = chosen.label;
+        diagWinner.textContent = chosen.gz === 1
+          ? `${formatBytes(chosen.storedLen)} (Gzip+WebP)`
+          : `${formatBytes(chosen.storedLen)} (WebP)`;
+        diagProjectedBudget.textContent = `${(chosen.projectedTotalBytes / 1024).toFixed(2)} KB / 1,024.00 KB`;
+        diagProjectedBudget.style.color = chosen.fitsBudget ? '#111111' : '#bb0000';
+
+        // Draw crisp HD preview in modal
+        const decodedPreviewImg = await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.src = chosen.fullDataUrl;
+        });
+        const hdPreview = buildDisplayCanvasesFromSource(decodedPreviewImg, chosen.mockEntry).sharpenedCanvas;
+
+        diagCtx.clearRect(0, 0, diagPreviewCanvas.width, diagPreviewCanvas.height);
+        const aspect = hdPreview.width / hdPreview.height;
+        let dw = 176;
+        let dh = dw / aspect;
+        if (dh > 176) {
+          dh = 176;
+          dw = dh * aspect;
+        }
+        diagCtx.imageSmoothingEnabled = true;
+        diagCtx.imageSmoothingQuality = 'high';
+        diagCtx.drawImage(hdPreview, (184 - dw) / 2, (184 - dh) / 2, dw, dh);
+
+        if (!chosen.fitsBudget) {
+          budgetAlertBox.classList.add('visible');
+          btnConfirmPurchase.disabled = true;
+        } else {
+          budgetAlertBox.classList.remove('visible');
+          btnConfirmPurchase.disabled = false;
+        }
+      }
+
+      function handleUploadedFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Please select a valid image file.', 'error');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            state.pendingSourceImage = img;
+            encodeHighQualityCandidate();
+          };
+          img.onerror = () => showToast('Could not decode selected image.', 'error');
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      imageDropzone.addEventListener('click', () => logoFileInput.click());
+      logoFileInput.addEventListener('change', (e) => {
+        if (e.target.files?.[0]) handleUploadedFile(e.target.files[0]);
+      });
+      imageDropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        imageDropzone.style.borderColor = '#10b981';
+      });
+      imageDropzone.addEventListener('dragleave', () => {
+        imageDropzone.style.borderColor = '';
+      });
+      imageDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        imageDropzone.style.borderColor = '';
+        if (e.dataTransfer.files?.[0]) handleUploadedFile(e.dataTransfer.files[0]);
+      });
+
+      inputBrandTitle.addEventListener('input', () => {
+        if (state.pendingSourceImage) encodeHighQualityCandidate();
+      });
+      inputBrandUrl.addEventListener('input', () => {
+        if (state.pendingSourceImage) encodeHighQualityCandidate();
+      });
+
+      btnConfirmPurchase.addEventListener('click', async () => {
+        if (!state.activeSelection || !state.pendingCandidate) return;
+
+        const title = inputBrandTitle.value.trim();
+        let url = inputBrandUrl.value.trim();
+
+        if (!title) {
+          showToast('Please enter a Brand or Project Name.', 'error');
+          inputBrandTitle.focus();
+          return;
+        }
+        if (!url) {
+          showToast('Please enter a destination URL.', 'error');
+          inputBrandUrl.focus();
+          return;
+        }
+        if (!/^https?:\/\//i.test(url)) {
+          url = 'https://' + url;
+        }
+
+        const newBlock = {
+          id: `b_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
+          x: state.activeSelection.x,
+          y: state.activeSelection.y,
+          w: state.activeSelection.w,
+          h: state.activeSelection.h,
+          title: title.slice(0, 48),
+          url: url.slice(0, 160),
+          img: state.pendingCandidate.img,
+          gz: state.pendingCandidate.gz
+        };
+
+        const nextBlocks = [...state.blocks, newBlock];
+        try {
+          saveBlocksToStorage(nextBlocks);
+          await decodeAndCacheBlock(newBlock, state.pendingSourceImage);
+          const kshSpent = newBlock.w * newBlock.h * PRICE_PER_BLOCK_KSH;
+          closePurchaseModal();
+          exitSelectionMode();
+          showToast(`Published "${newBlock.title}" in HD (${kshSpent.toLocaleString()} KSh)!`, 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+
+      document.getElementById('btnClosePurchase').addEventListener('click', closePurchaseModal);
+      document.getElementById('btnCancelPurchase').addEventListener('click', closePurchaseModal);
+
+      /* ----------------------------------------------------------------------
+         11. INSPECT SOLD BLOCK MODAL
+         ---------------------------------------------------------------------- */
+      function openInspectModal(blockIndex) {
+        const block = state.blocks[blockIndex];
+        if (!block) return;
+
+        state.inspectedBlockIndex = blockIndex;
+        const cached = state.decodedCache.get(block.id);
+        const count = block.w * block.h;
+
+        inspectTitle.textContent = block.title;
+        inspectUrl.textContent = block.url;
+        btnVisitLink.href = block.url;
+        inspectCoords.textContent = `Region: (${block.x}, ${block.y}) · Size: ${block.w}×${block.h} (${count} blocks)`;
+        inspectValue.textContent = `Value: ${(count * PRICE_PER_BLOCK_KSH).toLocaleString()} KSh`;
+        inspectStorage.textContent = `Payload: ${cached ? formatBytes(cached.byteSize) : '—'} (${block.gz === 1 ? 'Gzip+WebP' : 'WebP'})`;
+
+        inspectCtx.clearRect(0, 0, 168, 168);
+        if (cached) {
+          const src = state.sharpenEnabled ? cached.sharpenedCanvas : cached.rawCanvas;
+          const aspect = src.width / src.height;
+          let dw = 156;
+          let dh = dw / aspect;
+          if (dh > 156) {
+            dh = 156;
+            dw = dh * aspect;
+          }
+          inspectCtx.imageSmoothingEnabled = true;
+          inspectCtx.imageSmoothingQuality = 'high';
+          inspectCtx.drawImage(src, (168 - dw) / 2, (168 - dh) / 2, dw, dh);
+        }
+
+        inspectModal.classList.add('open');
+      }
+
+      function closeInspectModal() {
+        inspectModal.classList.remove('open');
+        state.inspectedBlockIndex = -1;
+      }
+
+      document.getElementById('btnCloseInspect').addEventListener('click', closeInspectModal);
+      document.getElementById('btnCloseInspect2').addEventListener('click', closeInspectModal);
+
+      document.getElementById('btnDeleteBlock').addEventListener('click', () => {
+        if (state.inspectedBlockIndex < 0) return;
+        const removed = state.blocks[state.inspectedBlockIndex];
+        const nextBlocks = state.blocks.filter((_, idx) => idx !== state.inspectedBlockIndex);
+        state.decodedCache.delete(removed.id);
+        saveBlocksToStorage(nextBlocks);
+        renderMainCanvas();
+        showToast(`Removed "${removed.title}" and freed storage.`, 'info');
+        closeInspectModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         12. TOOLBAR UTILITIES
+         ---------------------------------------------------------------------- */
+      document.getElementById('btnBuyBlocks').addEventListener('click', () => {
+        if (!state.isSelectionMode) {
+          enterSelectionMode();
+        } else if (state.selectedRegion && state.selectedRegion.valid) {
+          openPurchaseModal(state.selectedRegion);
+        }
+      });
+
+      const btnToggleSharpen = document.getElementById('btnToggleSharpen');
+      btnToggleSharpen.addEventListener('click', () => {
+        state.sharpenEnabled = !state.sharpenEnabled;
+        btnToggleSharpen.textContent = `HD Crisp: ${state.sharpenEnabled ? 'ON' : 'OFF'}`;
+        renderMainCanvas();
+      });
+
+      const btnToggleGrid = document.getElementById('btnToggleGrid');
+      btnToggleGrid.addEventListener('click', () => {
+        state.showGrid = !state.showGrid;
+        btnToggleGrid.textContent = `Grid: ${state.showGrid ? 'ON' : 'OFF'}`;
+        renderMainCanvas();
+      });
+
+      document.getElementById('btnSeedDemo').addEventListener('click', async () => {
+        const demoSpecs = [
+          { x: 4, y: 4, w: 8, h: 6, title: 'Nairobi Tech Hub', url: 'https://example.co.ke/nairobi-hub', bg1: '#065f46', bg2: '#10b981', badge: 'NBO' },
+          { x: 16, y: 6, w: 6, h: 6, title: 'Savanna Pay KSh', url: 'https://example.co.ke/savannapay', bg1: '#991b1b', bg2: '#ef4444', badge: 'KSh' },
+          { x: 26, y: 4, w: 10, h: 5, title: 'Rift Valley Cloud', url: 'https://example.co.ke/riftcloud', bg1: '#1e3a8a', bg2: '#38bdf8', badge: 'RIFT' },
+          { x: 40, y: 8, w: 6, h: 4, title: 'Kilimani Coffee', url: 'https://example.co.ke/coffee', bg1: '#78350f', bg2: '#f59e0b', badge: 'JAVA' },
+          { x: 10, y: 16, w: 8, h: 8, title: 'Mombasa Port Logistics', url: 'https://example.co.ke/mombasa', bg1: '#0f172a', bg2: '#34d399', badge: 'MBA' },
+          { x: 44, y: 44, w: 12, h: 12, title: 'Kenya 2030 Innovation', url: 'https://example.co.ke/vision2030', bg1: '#000000', bg2: '#bb0000', badge: 'KE·26' }
+        ];
+
+        let added = 0;
+        const workingBlocks = [...state.blocks];
+
+        for (const spec of demoSpecs) {
+          if (!isRegionAvailable(spec.x, spec.y, spec.w, spec.h)) continue;
+
+          // Render crisp 4x Retina HD artwork (40px/blk) at 0.90 WebP quality
+          const c = document.createElement('canvas');
+          c.width = spec.w * 40;
+          c.height = spec.h * 40;
+          const g = c.getContext('2d');
+
+          const grad = g.createLinearGradient(0, 0, c.width, c.height);
+          grad.addColorStop(0, spec.bg1);
+          grad.addColorStop(1, spec.bg2);
+          g.fillStyle = grad;
+          g.fillRect(0, 0, c.width, c.height);
+
+          g.strokeStyle = 'rgba(255,255,255,0.65)';
+          g.lineWidth = 6;
+          g.strokeRect(4, 4, c.width - 8, c.height - 8);
+
+          g.fillStyle = '#ffffff';
+          g.font = `900 ${Math.floor(Math.min(c.width, c.height) * 0.35)}px sans-serif`;
+          g.textAlign = 'center';
+          g.textBaseline = 'middle';
+          g.fillText(spec.badge, c.width / 2, c.height / 2 + 2);
+
+          const stripped = c.toDataURL('image/webp', 0.90).replace('data:image/webp;base64,', '');
+          const compressed = await compressPayload(stripped);
+
+          const candidate = {
+            id: `demo_${spec.x}_${spec.y}_${Date.now().toString(36)}`,
+            x: spec.x,
+            y: spec.y,
+            w: spec.w,
+            h: spec.h,
+            title: spec.title,
+            url: spec.url,
+            img: compressed.img,
+            gz: compressed.gz
+          };
+
+          const testBytes = getExactUtf8Bytes(JSON.stringify([...workingBlocks, candidate]));
+          if (testBytes <= MAX_BYTES) {
+            workingBlocks.push(candidate);
+            added++;
+          }
+        }
+
+        if (added === 0) {
+          showToast('Demo blocks already present or regions occupied.', 'info');
+          return;
+        }
+
+        saveBlocksToStorage(workingBlocks);
+        await Promise.all(state.blocks.map(b => decodeAndCacheBlock(b)));
+        renderMainCanvas();
+        showToast(`Seeded ${added} HD demo brand blocks!`, 'success');
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const json = JSON.stringify(state.blocks, null, 2);
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `100k-shilling-grid-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      const importFileInput = document.getElementById('importFileInput');
+      document.getElementById('btnImportJson').addEventListener('click', () => importFileInput.click());
+      importFileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!Array.isArray(parsed)) throw new Error('Backup file must contain a JSON array.');
+            const compactSerialized = JSON.stringify(parsed);
+            if (getExactUtf8Bytes(compactSerialized) > MAX_BYTES) {
+              throw new Error('Imported JSON exceeds the strict 1,048,576 byte (1 MB) ceiling.');
+            }
+            state.decodedCache.clear();
+            saveBlocksToStorage(parsed);
+            await Promise.all(state.blocks.map(b => decodeAndCacheBlock(b)));
+            renderMainCanvas();
+            showToast(`Imported ${parsed.length} block groups successfully!`, 'success');
+          } catch (err) {
+            showToast(`Import failed: ${err.message}`, 'error');
+          } finally {
+            importFileInput.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      let clearArmTimer = null;
+      const btnClearGrid = document.getElementById('btnClearGrid');
+      btnClearGrid.addEventListener('click', () => {
+        if (!btnClearGrid.dataset.armed) {
+          btnClearGrid.dataset.armed = '1';
+          btnClearGrid.textContent = 'Confirm?';
+          clearArmTimer = setTimeout(() => {
+            delete btnClearGrid.dataset.armed;
+            btnClearGrid.textContent = 'Reset';
+          }, 3000);
+          return;
+        }
+        clearTimeout(clearArmTimer);
+        delete btnClearGrid.dataset.armed;
+        btnClearGrid.textContent = 'Reset';
+        state.decodedCache.clear();
+        saveBlocksToStorage([]);
+        exitSelectionMode();
+        showToast('Grid cleared. 1,024.00 KB available.', 'info');
+      });
+
+      /* ----------------------------------------------------------------------
+         13. INITIALIZATION
+         ---------------------------------------------------------------------- */
+      window.addEventListener('resize', resizeCanvasForHighDPI);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (purchaseModal.classList.contains('open')) {
+            closePurchaseModal();
+          } else if (inspectModal.classList.contains('open')) {
+            closeInspectModal();
+          } else if (state.isSelectionMode) {
+            exitSelectionMode();
+          }
+        }
+      });
+
+      window.addEventListener('DOMContentLoaded', async () => {
+        resizeCanvasForHighDPI();
+        await loadBlocksFromStorage();
+      });
+    })();
+  </script>
+</body>
+</html>
